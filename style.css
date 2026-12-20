@@ -126,3 +126,25 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior-x:none}main{padding-botto
  .hero-record{max-width:126px}
  .hero-record .record-label{border-width:4px}
 }
+
+/* Large cropped vinyl at the upper-right corner, with a reserved text area. */
+.hero{
+ --record-size:clamp(270px,32vw,350px);
+ --record-peek:clamp(170px,24vw,290px);
+ display:flex;gap:0;align-items:center;min-height:245px;
+ padding:30px 41px;overflow:hidden;
+}
+.hero-text{flex:none;width:calc(100% - var(--record-peek));max-width:calc(100% - var(--record-peek));min-width:0}
+.hero h1{font-size:clamp(52px,7.7vw,98px);overflow-wrap:anywhere;margin:0 0 12px}
+.hero-record{
+ position:absolute;inset:auto;top:-50px;right:calc(var(--record-peek) - var(--record-size));
+ width:var(--record-size);height:var(--record-size);max-width:none;aspect-ratio:1;
+ transform:rotate(-20deg);opacity:1;
+}
+@media(max-width:600px){
+ .hero{--record-size:clamp(210px,55vw,300px);--record-peek:clamp(68px,29vw,170px);min-height:190px;padding:24px 18px}
+ .hero h1{font-size:clamp(37px,12.5vw,62px);margin:0 0 9px}
+ .hero-record{top:-43px}
+ .hero-record .record-label{border-width:5px}
+}
+@media(max-width:340px){.hero h1{font-size:clamp(25px,11.8vw,40px)}}
