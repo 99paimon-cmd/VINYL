@@ -106,3 +106,7 @@ dialog{background:var(--bg);color:var(--text);border:1px solid var(--line);borde
 /* Simplified layout; prevent the page from zooming on touch and input focus. */
 html,body{touch-action:pan-x pan-y;overscroll-behavior-x:none}main{padding-bottom:32px}.move-record{margin-top:16px}.form-grid label:has(input[name=date]){grid-column:1/-1}
 @media(max-width:600px){input,select,textarea,.form-grid input,.form-grid select,.toolbar select{font-size:16px}.toolbar select{font-size:16px;padding:8px}.hero h1{letter-spacing:-.065em}.hero-record{opacity:.8}.stats{gap:9px}}
+
+/* Main banner: heading first, caption beneath. */
+.hero h1{letter-spacing:-.055em;margin:0 0 13px;line-height:1.04}.hero .eyebrow{letter-spacing:1.6px}
+@media(max-width:600px){.hero h1{font-size:clamp(29px,9vw,43px);letter-spacing:-.055em;margin:0 0 9px}.hero .eyebrow{font-size:9px;letter-spacing:1px}}
